@@ -8,28 +8,8 @@
     <title>Maciço Inox | Corrimãos e Projetos em Aço Inox em São José SC</title>
 
     <meta name="description" content="Maciço Inox em São José SC. Especialistas em corrimãos, guarda corpo e projetos premium em aço inox sob medida.">
-
-    <meta name="keywords" content="inox, corrimão inox, guarda corpo inox, aço inox, Maciço Inox, São José SC, Florianópolis, projetos inox">
-
-    <meta name="author" content="Maciço Inox">
-
-    <meta name="robots" content="index, follow">
-
     <meta name="theme-color" content="#C5A059">
 
-    <meta name="geo.region" content="BR-SC">
-    <meta name="geo.placename" content="São José">
-
-    <meta property="og:title" content="Maciço Inox | Projetos em Inox Premium">
-
-    <meta property="og:description" content="Especialistas em projetos sob medida em aço inox em São José e Florianópolis.">
-
-    <meta property="og:type" content="website">
-
-    <meta property="og:image" content="img/foto1.jpg">
-
-    <link rel="icon" type="image/png" sizes="32x32" href="/images.png">
-    <link rel="apple-touch-icon" href="/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
     <style>
@@ -75,11 +55,7 @@
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
-        }
-
-        nav {
-            display: flex;
-            gap: 20px;
+            cursor: pointer;
         }
 
         nav a {
@@ -88,246 +64,80 @@
             font-size: 0.9rem;
             transition: 0.3s;
             cursor: pointer;
+            margin-left: 20px;
         }
 
-        nav a:hover {
-            color: var(--gold);
-        }
+        nav a:hover { color: var(--gold); }
 
+        /* Sistema de Páginas */
         .page {
             display: none;
             padding-top: 70px;
-            animation: fadeIn 0.5s ease;
+            animation: fadeIn 0.4s ease;
         }
 
-        .page.active {
-            display: block;
-        }
+        .page.active { display: block; }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Hero & Sections */
         .hero {
-            height: 100vh;
-            background:
-                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-                url('img/foto1.jpg');
-
-            background-size: cover;
-            background-position: center;
-
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-
-            text-align: center;
-            padding: 20px;
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('img/foto1.jpg');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 20px;
         }
 
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 4.5rem);
-            color: white;
-            margin-bottom: 15px;
-        }
+        .hero h1 { font-size: clamp(2rem, 7vw, 4rem); color: white; margin-bottom: 15px; }
 
-        .hero p {
-            font-size: clamp(1rem, 4vw, 1.3rem);
-            max-width: 800px;
-            margin-bottom: 30px;
-            color: #ccc;
-        }
+        section { padding: 60px 10%; }
+        h2 { color: var(--gold); text-align: center; margin-bottom: 40px; font-size: 2rem; }
 
-        .btns {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
+        /* Botões */
         .btn {
-            padding: 15px 30px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: 0.3s;
-            border: none;
-            cursor: pointer;
-            display: inline-block;
+            padding: 12px 25px; border-radius: 5px; text-decoration: none;
+            font-weight: 600; transition: 0.3s; cursor: pointer; display: inline-block; border: none;
         }
+        .btn-gold { background: var(--gold); color: black; }
+        .btn-outline { border: 2px solid var(--gold); color: var(--gold); background: transparent; margin-top: 20px; }
+        .btn:hover { transform: translateY(-3px); filter: brightness(1.2); }
 
-        .btn-gold {
-            background: var(--gold);
-            color: black;
+        /* Grid de Serviços */
+        .grid-servicos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: #111; padding: 30px; border-radius: 10px; border: 1px solid #222; text-align: center; }
+
+        /* Galeria Home (3 fotos) */
+        .home-gallery { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 15px; margin-bottom: 30px; 
         }
+        .home-gallery img { width: 100%; height: 300px; object-fit: cover; border-radius: 8px; border: 1px solid #333; }
 
-        .btn-insta {
-            background: var(--insta);
-            color: white;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            filter: brightness(1.1);
-        }
-
-        section {
-            padding: 80px 10%;
-        }
-
-        h2 {
-            color: var(--gold);
-            text-align: center;
-            font-size: clamp(1.8rem, 5vw, 2.5rem);
-            margin-bottom: 50px;
-        }
-
-        .grid-servicos {
+        /* Galeria Completa (3 por linha no desktop) */
+        .full-gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background: #111;
-            padding: 40px;
-            border-radius: 10px;
-            border: 1px solid #222;
-            text-align: center;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            border-color: var(--gold);
-            transform: translateY(-10px);
-        }
-
-        .card h3 {
-            color: var(--gold);
-            margin-bottom: 15px;
-        }
-
-        .home-gallery,
-        .full-gallery {
-            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 colunas fixas no desktop */
             gap: 15px;
         }
+        .full-gallery-grid img { width: 100%; height: 350px; object-fit: cover; border-radius: 5px; background: #222; }
 
-        .home-gallery {
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        }
+        /* Contato */
+        .contact-box { max-width: 600px; margin: 0 auto; background: #111; padding: 30px; border-radius: 10px; }
+        input, textarea { width: 100%; padding: 12px; margin-bottom: 10px; background: #1a1a1a; border: 1px solid #333; color: white; }
 
-        .full-gallery {
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        }
+        /* Flutuantes */
+        .float-group { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 2000; }
+        .float-btn { width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; text-decoration: none; font-weight: bold; }
 
-        .home-gallery img,
-        .full-gallery img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 8px;
-            transition: 0.3s;
-        }
-
-        .home-gallery img:hover,
-        .full-gallery img:hover {
-            transform: scale(1.03);
-        }
-
-        .contact-box {
-            max-width: 800px;
-            margin: 0 auto;
-            background: #111;
-            padding: 40px;
-            border-radius: 15px;
-        }
-
-        .contact-info {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        input,
-        textarea {
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 15px;
-            background: #1a1a1a;
-            border: 1px solid #333;
-            color: white;
-            border-radius: 5px;
-        }
-
-        .float-group {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            z-index: 2000;
-        }
-
-        .float-btn {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-            transition: 0.3s;
-        }
-
-        .float-wa {
-            background: var(--wa);
-        }
-
-        .float-ig {
-            background: var(--insta);
-        }
-
-        .float-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: 0.8s all ease;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                display: none;
-            }
-
-            section {
-                padding: 60px 5%;
-            }
-
-            .hero h1 {
-                margin-top: 50px;
-            }
+        @media (max-width: 992px) { .full-gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { 
+            nav { display: none; } 
+            .full-gallery-grid { grid-template-columns: 1fr; }
+            section { padding: 40px 5%; }
         }
     </style>
 </head>
@@ -335,238 +145,134 @@
 <body>
 
 <header>
-
-    <div class="logo">Maciço Inox</div>
-
+    <div class="logo" onclick="irParaHome()">Maciço Inox</div>
     <nav>
-        <a onclick="irPara('inicio')">Início</a>
-        <a onclick="irPara('servicos')">Serviços</a>
-        <a onclick="irPara('sobre')">Sobre</a>
-        <a onclick="irPara('projetos')">Projetos</a>
-        <a onclick="irPara('galeria')">Galeria</a>
-        <a onclick="irPara('contato')">Orçamento</a>
+        <a onclick="irParaHome('inicio')">Início</a>
+        <a onclick="irParaHome('servicos')">Serviços</a>
+        <a onclick="mostrarGaleria()">Galeria</a>
+        <a onclick="irParaHome('contato')">Orçamento</a>
     </nav>
-
 </header>
 
-<main class="page active">
-
-<section class="hero" id="inicio">
-
-    <h1 class="reveal">Corrimãos e Projetos em Aço Inox em São José</h1>
-
-    <p class="reveal">
-        Fabricação própria de estruturas em aço inox sob medida. Design premium, segurança e resistência total à corrosão para residências e empresas na Grande Florianópolis.
-    </p>
-
-    <div class="btns reveal">
-
-        <a href="https://wa.me/554891459017" class="btn btn-gold">
-            WhatsApp
-        </a>
-
-        <a href="https://instagram.com/macicoinox" class="btn btn-insta">
-            Instagram
-        </a>
-
-    </div>
-
-</section>
-
-<section id="servicos">
-
-    <h2 class="reveal">Nossos Serviços</h2>
-
-    <div class="grid-servicos">
-
-        <div class="card reveal">
-            <h3>Corrimãos</h3>
-            <p>Projetos sofisticados em inox para escadas e ambientes premium.</p>
+<main id="main-page" class="page active">
+    <section class="hero" id="inicio">
+        <h1>Excelência em Aço Inox</h1>
+        <p>Corrimãos e projetos sob medida em São José e Florianópolis.</p>
+        <div style="display: flex; gap: 10px;">
+            <a href="https://wa.me/554891459017" class="btn btn-gold">WhatsApp</a>
+            <a onclick="mostrarGaleria()" class="btn btn-outline" style="margin:0">Ver Projetos</a>
         </div>
+    </section>
 
-        <div class="card reveal">
-            <h3>Peças Sob Medida</h3>
-            <p>Estruturas personalizadas resistentes à corrosão e ao litoral.</p>
+    <section id="servicos">
+        <h2>Serviços Profissionais</h2>
+        <div class="grid-servicos">
+            <div class="card"><h3>Corrimãos</h3><p>Segurança e elegância para sua escada.</p></div>
+            <div class="card"><h3>Guarda-Corpo</h3><p>Proteção com design moderno em vidro e inox.</p></div>
+            <div class="card"><h3>Peças Especiais</h3><p>Puxadores, grelhas e mobiliário em inox.</p></div>
         </div>
+    </section>
 
-    </div>
-
-</section>
-
-<section id="projetos">
-
-    <h2 class="reveal">Projetos Recentes</h2>
-
-    <div class="home-gallery reveal">
-
-        <img src="img/foto1.jpg" alt="Corrimão em aço inox premium">
-        <img src="img/foto2.jpg" alt="Projeto residencial em inox">
-        <img src="img/foto3.jpg" alt="Guarda corpo em aço inox">
-
-    </div>
-
-</section>
-
-<section id="galeria">
-
-    <h2 class="reveal">Nossa Galeria</h2>
-
-    <div class="full-gallery reveal">
-
-        <img src="img/IMG-20260507-WA0053.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0054.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0055.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0056.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0057.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0058.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0059.jpg" alt="Projeto Maciço In Inox">
-        <img src="img/IMG-20260507-WA0060.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0061.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0062.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0063.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0064.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0065.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0066.jpg" alt="Projeto Maciço Inox">
-        <img src="img/IMG-20260507-WA0067.jpg" alt="Projeto Maciço Inox">
-
-        <img src="img/foto1.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto2.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto3.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto4.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto5.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto6.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto7.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto8.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto9.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto10.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto11.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto12.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto13.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto14.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto15.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto16.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto17.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto18.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto19.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto20.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto21.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto22.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto23.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto24.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto25.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto26.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto27.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto28.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto29.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto30.jpg" alt="Projeto Maciço Inox">
-        <img src="img/foto31.jpg" alt="Projeto Maciço Inox">
-
-    </div>
-
-</section>
-
-<section id="contato">
-
-    <div class="contact-box reveal">
-
-        <h2>Solicite um Orçamento</h2>
-
-        <div class="contact-info">
-            <p>📍 São José - Santa Catarina</p>
-            <p>📞 (48) 3246-3076</p>
+    <section id="projetos">
+        <h2>Projetos Recentes</h2>
+        <div class="home-gallery">
+            <img src="img/foto1.jpg" alt="Projeto Inox">
+            <img src="img/foto2.jpg" alt="Projeto Inox">
+            <img src="img/foto3.jpg" alt="Projeto Inox">
         </div>
+        <div style="text-align: center;">
+            <button onclick="mostrarGaleria()" class="btn btn-gold">Ver Galeria Completa</button>
+        </div>
+    </section>
 
-        <form onsubmit="enviarWhats(event)">
+    <section id="contato">
+        <div class="contact-box">
+            <h2>Orçamento Rápido</h2>
+            <form onsubmit="enviarWhats(event)">
+                <input type="text" id="nome" placeholder="Seu nome" required>
+                <input type="tel" id="telefone" placeholder="Seu WhatsApp" required>
+                <textarea id="mensagem" rows="4" placeholder="O que você precisa?" required></textarea>
+                <button type="submit" class="btn btn-gold" style="width:100%;">Enviar para WhatsApp</button>
+            </form>
+        </div>
+    </section>
+</main>
 
-            <input type="text" id="nome" placeholder="Seu nome" required>
-
-            <input type="tel" id="telefone" placeholder="Seu WhatsApp" required>
-
-            <textarea id="mensagem" rows="4" placeholder="Descreva seu projeto" required></textarea>
-
-            <button type="submit" class="btn btn-gold" style="width:100%;">
-                Enviar Pedido
-            </button>
-
-        </form>
-
-    </div>
-
-</section>
-
+<main id="galeria-page" class="page">
+    <section>
+        <div style="text-align: left; margin-bottom: 20px;">
+            <button onclick="irParaHome()" class="btn btn-gold">← Voltar para o Início</button>
+        </div>
+        <h2>Galeria de Fotos</h2>
+        
+        <div class="full-gallery-grid">
+            <img src="img/IMG-20260507-WA0053.jpg">
+            <img src="img/IMG-20260507-WA0054.jpg">
+            <img src="img/IMG-20260507-WA0055.jpg">
+            <img src="img/IMG-20260507-WA0056.jpg">
+            <img src="img/IMG-20260507-WA0057.jpg">
+            <img src="img/IMG-20260507-WA0058.jpg">
+            <img src="img/IMG-20260507-WA0059.jpg">
+            <img src="img/IMG-20260507-WA0060.jpg">
+            <img src="img/IMG-20260507-WA0061.jpg">
+            <img src="img/IMG-20260507-WA0062.jpg">
+            <img src="img/IMG-20260507-WA0063.jpg">
+            <img src="img/IMG-20260507-WA0064.jpg">
+            <img src="img/IMG-20260507-WA0065.jpg">
+            <img src="img/IMG-20260507-WA0066.jpg">
+            <img src="img/IMG-20260507-WA0067.jpg">
+            <script>
+                // Gerador automático das fotos para o código ficar limpo
+                const grid = document.querySelector('.full-gallery-grid');
+                for(let i=1; i<=31; i++) {
+                    const img = document.createElement('img');
+                    img.src = `img/foto${i}.jpg`;
+                    img.loading = "lazy"; // Melhora o carregamento
+                    grid.appendChild(img);
+                }
+            </script>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px;">
+            <button onclick="irParaHome('contato')" class="btn btn-gold">Solicitar Orçamento</button>
+            <p style="margin-top: 20px; cursor: pointer; text-decoration: underline;" onclick="irParaHome()">Voltar para a Home</p>
+        </div>
+    </section>
 </main>
 
 <div class="float-group">
-
-    <a href="https://wa.me/554891459017"
-       class="float-btn float-wa">
-        WA
-    </a>
-
-    <a href="https://instagram.com/macicoinox"
-       class="float-btn float-ig">
-        IG
-    </a>
-
+    <a href="https://wa.me/554891459017" class="float-btn" style="background:var(--wa)">WA</a>
+    <a href="https://instagram.com/macicoinox" class="float-btn" style="background:var(--insta)">IG</a>
 </div>
 
 <script>
-
-function irPara(id) {
-
-    const alvo = document.getElementById(id);
-
-    if(alvo) {
-        alvo.scrollIntoView({
-            behavior: 'smooth'
-        });
+    function mostrarGaleria() {
+        document.getElementById('main-page').classList.remove('active');
+        document.getElementById('galeria-page').classList.add('active');
+        window.scrollTo(0,0);
     }
-}
 
-const observer = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
+    function irParaHome(secaoId) {
+        document.getElementById('galeria-page').classList.remove('active');
+        document.getElementById('main-page').classList.add('active');
+        
+        if(secaoId) {
+            const alvo = document.getElementById(secaoId);
+            if(alvo) {
+                window.scrollTo({ top: alvo.offsetTop - 70, behavior: 'smooth' });
+            }
+        } else {
+            window.scrollTo(0,0);
         }
+    }
 
-    });
-
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.reveal').forEach(el => {
-    observer.observe(el);
-});
-
-function enviarWhats(e) {
-
-    e.preventDefault();
-
-    const nome =
-        document.getElementById('nome').value;
-
-    const telefone =
-        document.getElementById('telefone').value;
-
-    const mensagem =
-        document.getElementById('mensagem').value;
-
-    const texto =
-`Olá, meu nome é ${nome}
-
-Telefone: ${telefone}
-
-Projeto:
-${mensagem}`;
-
-    window.open(
-`https://wa.me/554891459017?text=${encodeURIComponent(texto)}`,
-'_blank'
-);
-
-}
-
+    function enviarWhats(e) {
+        e.preventDefault();
+        const nome = document.getElementById('nome').value;
+        const msg = document.getElementById('mensagem').value;
+        const texto = `Olá, meu nome é ${nome}. Projeto: ${msg}`;
+        window.open(`https://wa.me/554891459017?text=${encodeURIComponent(texto)}`, '_blank');
+    }
 </script>
 
 </body>
